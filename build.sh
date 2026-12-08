@@ -19,11 +19,18 @@ lipo -create \
   -output "$APP/Contents/MacOS/MacSpace"
 cp Support/Info.plist "$APP/Contents/Info.plist"
 
-echo "▸ Rendering icon…"
+echo "▸ Rendering icons…"
+RES="$APP/Contents/Resources"
 ICONSET="build/AppIcon.iconset"
 rm -rf "$ICONSET"
-swift Support/make_icon.swift "$ICONSET"
-iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
+# Finder/Launchpad icon (light). The Dock switches to the dark one at runtime (Brand.swift).
+swift Support/make_icon.swift Support/Icon/logo-light.png "$ICONSET"
+iconutil -c icns "$ICONSET" -o "$RES/AppIcon.icns"
+swift Support/make_icon.swift Support/Icon/logo-light.png "$RES/AppIcon-light.png"
+swift Support/make_icon.swift Support/Icon/logo-dark.png "$RES/AppIcon-dark.png"
+# In-app logo: 256 px is plenty for the sidebar and header.
+sips -Z 256 Support/Icon/logo-light.png --out "$RES/Logo-light.png" >/dev/null
+sips -Z 256 Support/Icon/logo-dark.png --out "$RES/Logo-dark.png" >/dev/null
 
 echo "▸ Signing (ad-hoc)…"
 codesign --force --sign - "$APP"
