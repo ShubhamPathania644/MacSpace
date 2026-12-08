@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Support/Icon/logo-dark.png">
+    <img src="Support/Icon/logo-light.png" alt="MacSpace logo" width="128">
+  </picture>
+</p>
+
 # MacSpace
 
 A native macOS storage utility (SwiftUI, macOS 14+, Apple Silicon and Intel). It shows what

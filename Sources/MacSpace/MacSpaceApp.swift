@@ -24,7 +24,10 @@ struct MacSpaceApp: App {
             RootView()
                 .environmentObject(model)
                 .frame(minWidth: 1100, minHeight: 700)
-                .onAppear { applyAppearance() }
+                .onAppear {
+                    applyAppearance()
+                    Brand.followAppearanceInDock()
+                }
                 .onChange(of: appearance) { _, _ in applyAppearance() }
         }
         .windowStyle(.hiddenTitleBar)

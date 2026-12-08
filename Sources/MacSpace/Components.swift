@@ -451,15 +451,25 @@ struct AppIconView: View {
     }
 }
 
+/// The MacSpace logo; switches between the light and dark version with the appearance.
 struct LogoTile: View {
     var size: CGFloat = 32
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        Text("M")
-            .font(.ui(size * 0.45, .bold))
-            .foregroundStyle(Theme.primaryForeground)
-            .frame(width: size, height: size)
-            .background(RoundedRectangle(cornerRadius: size * 0.25).fill(Theme.primary))
+        if let logo = scheme == .dark ? Brand.logoDark : Brand.logoLight {
+            Image(nsImage: logo)
+                .resizable()
+                .interpolation(.high)
+                .frame(width: size, height: size)
+                .accessibilityLabel("MacSpace")
+        } else {
+            Text("M")
+                .font(.ui(size * 0.45, .bold))
+                .foregroundStyle(Theme.primaryForeground)
+                .frame(width: size, height: size)
+                .background(RoundedRectangle(cornerRadius: size * 0.25).fill(Theme.primary))
+        }
     }
 }
 
