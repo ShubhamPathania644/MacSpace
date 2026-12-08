@@ -8,7 +8,21 @@ prototype: every action that was simulated there is real here.
 
 Works on any Mac running **macOS 14 (Sonoma) or newer**, Apple Silicon or Intel.
 
-1. Download **MacSpace.zip** from the [latest release](../../releases/latest).
+### Option 1: one command (quickest)
+
+Open **Terminal** (press ⌘ Space, type `Terminal`, press Return), paste this line and press Return:
+
+```bash
+curl -fsSL https://github.com/ShubhamPathania644/MacSpace/releases/latest/download/MacSpace.zip -o /tmp/MacSpace.zip && rm -rf /Applications/MacSpace.app && ditto -xk /tmp/MacSpace.zip /Applications && rm /tmp/MacSpace.zip && open /Applications/MacSpace.app
+```
+
+It downloads the latest version, puts **MacSpace.app** in your Applications folder (replacing an
+older copy if there is one) and opens it. Run the same line again later to update.
+
+### Option 2: download manually
+
+1. Download **[MacSpace.zip](https://github.com/ShubhamPathania644/MacSpace/releases/latest/download/MacSpace.zip)**
+   (or pick a version on the [Releases page](https://github.com/ShubhamPathania644/MacSpace/releases)).
 2. Double-click the zip to unpack it, then drag **MacSpace.app** into your **Applications** folder.
 3. Open MacSpace. The first time, macOS blocks it because the app isn't signed with a paid
    Apple Developer certificate. To allow it, do one of these (you only need to do it once):
@@ -17,19 +31,32 @@ Works on any Mac running **macOS 14 (Sonoma) or newer**, Apple Silicon or Intel.
      ```bash
      xattr -dr com.apple.quarantine /Applications/MacSpace.app
      ```
-4. Recommended: give MacSpace **Full Disk Access** so the scan can see everything. Go to
-   **System Settings → Privacy & Security → Full Disk Access** and turn on MacSpace (the app's
-   Settings page has a button that opens this screen). See [Full Disk Access](#full-disk-access) for details.
+
+### After installing
+
+Recommended: give MacSpace **Full Disk Access** so the scan can see everything. Go to
+**System Settings → Privacy & Security → Full Disk Access** and turn on MacSpace (the app's
+Settings page has a button that opens this screen). See [Full Disk Access](#full-disk-access) for details.
 
 Settings and cleanup history are stored separately on each Mac.
+
+### Uninstall
+
+Drag **MacSpace.app** from Applications to the Trash. To also remove its settings and history:
+
+```bash
+rm -rf ~/Library/Application\ Support/MacSpace
+defaults delete app.macspace.MacSpace
+```
 
 ## Build from source
 
 If you'd rather not run a downloaded app, build it yourself; a self-built app opens without the warning.
+You need the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone <this repository's URL>
-cd <repository folder>
+git clone https://github.com/ShubhamPathania644/MacSpace.git
+cd MacSpace
 ./build.sh
 cp -R build/MacSpace.app /Applications/
 ```
