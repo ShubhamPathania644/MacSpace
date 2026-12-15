@@ -20,7 +20,7 @@ Works on any Mac running **macOS 14 (Sonoma) or newer**, Apple Silicon or Intel.
 Open **Terminal** (press ⌘ Space, type `Terminal`, press Return), paste this line and press Return:
 
 ```bash
-curl -fsSL https://github.com/ShubhamPathania644/MacSpace/releases/latest/download/MacSpace.zip -o /tmp/MacSpace.zip && rm -rf /Applications/MacSpace.app && ditto -xk /tmp/MacSpace.zip /Applications && rm /tmp/MacSpace.zip && open /Applications/MacSpace.app
+curl -fsSL https://github.com/TheShubhamPathania/MacSpace/releases/latest/download/MacSpace.zip -o /tmp/MacSpace.zip && rm -rf /Applications/MacSpace.app && ditto -xk /tmp/MacSpace.zip /Applications && rm /tmp/MacSpace.zip && open /Applications/MacSpace.app
 ```
 
 It downloads the latest version, puts **MacSpace.app** in your Applications folder (replacing an
@@ -28,8 +28,8 @@ older copy if there is one) and opens it. Run the same line again later to updat
 
 ### Option 2: download manually
 
-1. Download **[MacSpace.zip](https://github.com/ShubhamPathania644/MacSpace/releases/latest/download/MacSpace.zip)**
-   (or pick a version on the [Releases page](https://github.com/ShubhamPathania644/MacSpace/releases)).
+1. Download **[MacSpace.zip](https://github.com/TheShubhamPathania/MacSpace/releases/latest/download/MacSpace.zip)**
+   (or pick a version on the [Releases page](https://github.com/TheShubhamPathania/MacSpace/releases)).
 2. Double-click the zip to unpack it, then drag **MacSpace.app** into your **Applications** folder.
 3. Open MacSpace. The first time, macOS blocks it because the app isn't signed with a paid
    Apple Developer certificate. To allow it, do one of these (you only need to do it once):
@@ -62,7 +62,7 @@ If you'd rather not run a downloaded app, build it yourself; a self-built app op
 You need the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone https://github.com/ShubhamPathania644/MacSpace.git
+git clone https://github.com/TheShubhamPathania/MacSpace.git
 cd MacSpace
 ./build.sh
 cp -R build/MacSpace.app /Applications/
